@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Samer Asfa — Android Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--mono:'JetBrains Mono',monospace;--sans:'Outfit',sans-serif;--purple:#7c3aed;--cyan:#0ea5e9;--pink:#ec4899;--indigo:#4f46e5;--text:#f8fafc;--text2:rgba(248,250,252,.65);--text3:rgba(248,250,252,.35);--glass:rgba(255,255,255,.07);--glass2:rgba(255,255,255,.12);--border:rgba(255,255,255,.1);--border2:rgba(255,255,255,.18)}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:#06040f;color:var(--text);font-size:15px;line-height:1.6;overflow-x:hidden;min-height:100vh}
+.bg-wrap{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.5}
+.orb1{width:600px;height:600px;background:radial-gradient(circle,#7c3aed 0%,transparent 70%);top:-100px;left:-100px;animation:drift1 18s ease-in-out infinite}
+.orb2{width:500px;height:500px;background:radial-gradient(circle,#0ea5e9 0%,transparent 70%);top:30%;right:-150px;animation:drift2 22s ease-in-out infinite}
+.orb3{width:400px;height:400px;background:radial-gradient(circle,#ec4899 0%,transparent 70%);bottom:-100px;left:30%;animation:drift3 26s ease-in-out infinite}
+@keyframes drift1{0%,100%{transform:translate(0,0)}50%{transform:translate(60px,80px)}}
+@keyframes drift2{0%,100%{transform:translate(0,0)}50%{transform:translate(-80px,60px)}}
+@keyframes drift3{0%,100%{transform:translate(0,0)}50%{transform:translate(40px,-60px)}}
+.grid-lines{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:60px 60px}
+nav{position:fixed;top:20px;left:50%;transform:translateX(-50%);z-index:100;width:calc(100% - 80px);max-width:1100px;height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;background:rgba(6,4,15,.7);backdrop-filter:blur(24px);border:1px solid var(--border);border-radius:16px}
+.nav-logo{font-family:var(--mono);font-size:14px;font-weight:600;color:var(--text)}
+.nav-logo span{color:#a78bfa}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{font-size:13px;color:var(--text2);text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:#a78bfa}
+.nav-cta{font-size:12px;font-weight:600;padding:8px 18px;border-radius:8px;background:linear-gradient(135deg,var(--purple),var(--indigo));color:#fff;text-decoration:none;transition:opacity .2s}
+.nav-cta:hover{opacity:.85}
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:120px 40px 80px;position:relative;z-index:1;text-align:center}
+.hero-inner{max-width:800px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;color:#a78bfa;letter-spacing:2px;text-transform:uppercase;margin-bottom:32px;padding:8px 18px;border-radius:20px;background:rgba(124,58,237,.15);border:1px solid rgba(124,58,237,.3)}
+.hero-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:#22d3ee;animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.hero-h1{font-size:clamp(52px,9vw,100px);font-weight:800;line-height:1;letter-spacing:-4px;margin-bottom:16px;background:linear-gradient(135deg,#f8fafc 30%,#a78bfa 60%,#22d3ee 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-title{font-size:20px;font-weight:400;color:var(--text2);margin-bottom:24px;letter-spacing:.5px}
+.hero-desc{font-size:16px;color:var(--text3);max-width:580px;margin:0 auto 48px;line-height:1.8}
+.hero-desc strong{color:var(--text2);font-weight:500}
+.hero-actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:60px}
+.btn-glass{padding:14px 28px;border-radius:12px;font-size:14px;font-weight:600;text-decoration:none;transition:all .2s;letter-spacing:.3px}
+.btn-glow{background:linear-gradient(135deg,var(--purple),var(--cyan));color:#fff}
+.btn-glow:hover{transform:translateY(-2px)}
+.btn-outline{background:var(--glass);color:var(--text2);border:1px solid var(--border2)}
+.btn-outline:hover{background:var(--glass2);color:var(--text)}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:700px;margin:0 auto}
+.stat-glass{background:var(--glass);border:1px solid var(--border);border-radius:16px;padding:20px;text-align:center;backdrop-filter:blur(10px)}
+.stat-v{font-family:var(--mono);font-size:28px;font-weight:600;background:linear-gradient(135deg,#a78bfa,#22d3ee);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stat-l{font-size:11px;color:var(--text3);letter-spacing:1px;text-transform:uppercase;margin-top:4px}
+.container{max-width:1100px;margin:0 auto;padding:0 40px}
+.glass-section{padding:100px 0;position:relative;z-index:1}
+.sec-pill{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:10px;color:#a78bfa;letter-spacing:3px;text-transform:uppercase;padding:5px 14px;border-radius:20px;background:rgba(124,58,237,.12);border:1px solid rgba(124,58,237,.25);margin-bottom:16px}
+.sec-h{font-size:36px;font-weight:800;letter-spacing:-1.5px;margin-bottom:48px}
+.sec-h span{background:linear-gradient(135deg,#a78bfa,#22d3ee);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.sk-glass{background:var(--glass);border:1px solid var(--border);border-radius:16px;padding:28px;backdrop-filter:blur(10px);transition:border-color .2s,background .2s}
+.sk-glass:hover{background:var(--glass2);border-color:var(--border2)}
+.sk-header{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.sk-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.sk-name{font-size:15px;font-weight:700}
+.sk-note{font-size:11px;color:var(--text3);margin-bottom:14px;font-family:var(--mono)}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{font-size:11px;padding:4px 10px;border-radius:6px;background:rgba(255,255,255,.06);color:var(--text2);border:1px solid var(--border);font-family:var(--mono)}
+.tag.highlight{background:rgba(167,139,250,.12);color:#c4b5fd;border-color:rgba(167,139,250,.3)}
+.tag.new{background:rgba(34,211,238,.08);color:#67e8f9;border-color:rgba(34,211,238,.2)}
+.exp-timeline{display:flex;flex-direction:column;gap:16px}
+.exp-glass{background:var(--glass);border:1px solid var(--border);border-radius:20px;padding:32px;backdrop-filter:blur(10px);transition:border-color .2s}
+.exp-glass:hover{border-color:var(--border2)}
+.exp-glass.current{border-color:rgba(124,58,237,.4);background:rgba(124,58,237,.06)}
+.exp-top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap;margin-bottom:6px}
+.exp-role{font-size:19px;font-weight:700;letter-spacing:-0.3px}
+.exp-date-pill{font-family:var(--mono);font-size:10px;padding:5px 14px;border-radius:20px;background:rgba(167,139,250,.12);color:#a78bfa;border:1px solid rgba(167,139,250,.25);white-space:nowrap}
+.exp-co{font-size:13px;color:#a78bfa;font-weight:500;margin-bottom:12px}
+.exp-desc{font-size:14px;color:var(--text2);line-height:1.75;max-width:700px}
+.exp-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{font-family:var(--mono);font-size:10px;padding:4px 12px;border-radius:6px;background:rgba(34,211,238,.08);color:#67e8f9;border:1px solid rgba(34,211,238,.2)}
+.badge-live{font-size:10px;font-weight:700;padding:4px 12px;border-radius:20px;background:rgba(34,211,165,.12);color:#34d399;border:1px solid rgba(34,211,165,.3);margin-left:10px;letter-spacing:1px}
+
+/* PROJECTS */
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:20px}
+.proj-glass{background:var(--glass);border:1px solid var(--border);border-radius:20px;overflow:hidden;backdrop-filter:blur(10px);transition:all .25s;display:flex;flex-direction:column}
+.proj-glass:hover{border-color:var(--border2);transform:translateY(-4px);background:var(--glass2)}
+.proj-stripe{height:3px}
+.proj-body{padding:28px;flex:1}
+.proj-idx{font-family:var(--mono);font-size:10px;color:var(--text3);letter-spacing:3px;margin-bottom:12px}
+.proj-name{font-size:20px;font-weight:700;margin-bottom:10px;letter-spacing:-0.5px}
+.proj-desc{font-size:13px;color:var(--text2);line-height:1.65;margin-bottom:16px}
+.proj-foot{padding:16px 28px;border-top:1px solid var(--border);display:flex;gap:10px;flex-wrap:wrap}
+.pbtn{flex:1;text-align:center;padding:10px 8px;border-radius:10px;font-size:11px;font-weight:600;text-decoration:none;transition:all .2s;letter-spacing:.3px;white-space:nowrap;min-width:100px}
+.pbtn.play{background:linear-gradient(135deg,var(--purple),var(--indigo));color:#fff}
+.pbtn.play:hover{opacity:.85;transform:translateY(-1px)}
+.pbtn.play2{background:linear-gradient(135deg,#0ea5e9,#7c3aed);color:#fff}
+.pbtn.play2:hover{opacity:.85;transform:translateY(-1px)}
+.pbtn.play3{background:linear-gradient(135deg,#ec4899,#7c3aed);color:#fff}
+.pbtn.play3:hover{opacity:.85;transform:translateY(-1px)}
+
+/* EDUCATION */
+.edu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.edu-glass{background:var(--glass);border:1px solid var(--border);border-radius:16px;padding:28px;backdrop-filter:blur(10px)}
+.edu-yr{font-family:var(--mono);font-size:10px;color:#a78bfa;letter-spacing:2px;margin-bottom:10px}
+.edu-deg{font-size:17px;font-weight:700;margin-bottom:6px}
+.edu-sch{font-size:13px;color:var(--text2)}
+
+/* CONTACT */
+.contact-glass{background:var(--glass);border:1px solid var(--border2);border-radius:24px;padding:64px;backdrop-filter:blur(20px);display:flex;align-items:center;justify-content:space-between;gap:40px;flex-wrap:wrap}
+.contact-h{font-size:40px;font-weight:800;letter-spacing:-2px;margin-bottom:14px;background:linear-gradient(135deg,#f8fafc,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.contact-sub{font-size:15px;color:var(--text2);max-width:360px}
+.c-links{display:flex;flex-direction:column;gap:12px}
+.c-link{display:flex;align-items:center;gap:14px;padding:14px 20px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--border);color:var(--text2);text-decoration:none;font-size:14px;transition:all .2s;min-width:280px}
+.c-link:hover{background:rgba(124,58,237,.15);border-color:rgba(124,58,237,.4);color:#a78bfa}
+.c-icon{width:34px;height:34px;border-radius:10px;background:rgba(124,58,237,.2);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+footer{text-align:center;padding:40px;color:var(--text3);font-size:12px;font-family:var(--mono);position:relative;z-index:1}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:#06040f}::-webkit-scrollbar-thumb{background:rgba(124,58,237,.3);border-radius:3px}
+@media(max-width:768px){nav{width:calc(100% - 32px);top:12px;padding:0 16px}.nav-links{display:none}.hero{padding:100px 20px 60px}.hero-stats{grid-template-columns:repeat(2,1fr);max-width:480px;margin:0 auto}.container{padding:0 20px}.contact-glass{padding:32px 20px}.skills-grid{grid-template-columns:1fr}.proj-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="bg-wrap"><div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div><div class="grid-lines"></div></div>
+
+<nav>
+  <div class="nav-logo">samer<span>.</span>asfa</div>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="nav-cta" href="mailto:samerasfa@gmail.com">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">Android &amp; Mobile Engineer · Amman, Jordan</div>
+    <h1 class="hero-h1">Samer Asfa</h1>
+    <div class="hero-title">Software Engineer — Mobile</div>
+    <p class="hero-desc">Crafting <strong>high-performance mobile experiences</strong> with Kotlin, Jetpack Compose &amp; React Native. 9+ years turning complex requirements into elegant, scalable apps.</p>
+    <div class="hero-actions">
+      <a class="btn-glass btn-glow" href="#projects">View Projects</a>
+      <a class="btn-glass btn-outline" href="mailto:samerasfa@gmail.com">Get In Touch</a>
+    </div>
+    <div class="hero-stats">
+      
+      <div class="stat-glass"><div class="stat-v">6+</div><div class="stat-l">Companies</div></div>
+      <div class="stat-glass"><div class="stat-v">10+</div><div class="stat-l">Apps Built</div></div>
+      <div class="stat-glass"><div class="stat-v">2</div><div class="stat-l">Platforms</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<div class="glass-section" id="skills">
+  <div class="container">
+    <div class="sec-pill">01 — Skills</div>
+    <h2 class="sec-h">Technical <span>Expertise</span></h2>
+    <div class="skills-grid">
+
+      <div class="sk-glass">
+        <div class="sk-header"><div class="sk-dot" style="background:#a78bfa"></div><div class="sk-name">Languages</div></div>
+        <div class="sk-note">// native + cross-platform</div>
+        <div class="tags">
+          <span class="tag highlight">Kotlin</span>
+          <span class="tag highlight">Java</span>
+          <span class="tag new">React Native</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">TypeScript</span>
+        </div>
+      </div>
+
+      <div class="sk-glass">
+        <div class="sk-header"><div class="sk-dot" style="background:#22d3ee"></div><div class="sk-name">UI Development</div></div>
+        <div class="sk-note">// native + cross-platform styling</div>
+        <div class="tags">
+          <span class="tag highlight">Jetpack Compose</span>
+          <span class="tag highlight">XML Layouts</span>
+          <span class="tag highlight">Material Design 3</span>
+          <span class="tag new">NativeWind</span>
+          <span class="tag new">Tailwind CSS</span>
+          <span class="tag">React Native StyleSheet</span>
+          <span class="tag">Animations API</span>
+          <span class="tag">Lottie</span>
+        </div>
+      </div>
+
+      <div class="sk-glass">
+        <div class="sk-header"><div class="sk-dot" style="background:#ec4899"></div><div class="sk-name">Architecture</div></div>
+        <div class="sk-note">// patterns &amp; principles</div>
+        <div class="tags">
+          <span class="tag highlight">MVVM</span>
+          <span class="tag new">MVI</span>
+          <span class="tag highlight">Clean Architecture</span>
+          <span class="tag highlight">SOLID</span>
+          <span class="tag">Design Patterns</span>
+          <span class="tag">Repository Pattern</span>
+          <span class="tag">Use Cases</span>
+          <span class="tag">Single Source of Truth</span>
+        </div>
+      </div>
+
+      <div class="sk-glass">
+        <div class="sk-header"><div class="sk-dot" style="background:#34d399"></div><div class="sk-name">Android Jetpack</div></div>
+        <div class="sk-note">// full suite</div>
+        <div class="tags">
+          <span class="tag highlight">ViewModel</span>
+          <span class="tag highlight">Room</span>
+          <span class="tag highlight">Flow &amp; StateFlow</span>
+          <span class="tag highlight">Coroutines</span>
+          <span class="tag">LiveData</span>
+          <span class="tag">Navigation Component</span>
+          <span class="tag">WorkManager</span>
+          <span class="tag">DataStore</span>
+          <span class="tag">Paging 3</span>
+          <span class="tag">CameraX</span>
+          <span class="tag">Biometric</span>
+          <span class="tag">App Startup</span>
+        </div>
+      </div>
+
+      <div class="sk-glass">
+        <div class="sk-header"><div class="sk-dot" style="background:#f59e0b"></div><div class="sk-name">Networking</div></div>
+        <div class="sk-note">// http + realtime</div>
+        <div class="tags">
+          <span class="tag highlight">Retrofit</span>
+          <span class="tag highlight">OkHttp</span>
+          <span class="tag new">Ktor Client</span>
+          <span class="tag highlight">REST APIs</span>
+          <span class="tag">GraphQL</span>
+          <span class="tag">WebSockets</span>
+          <span class="tag">Firebase Realtime DB</span>
+          <span class="tag">Firebase Firestore</span>
+          <span class="tag">Gson / Moshi</span>
+          <span class="tag">Kotlinx Serialization</span>
+        </div>
+      </div>
+
+      <div class="sk-glass">
+        <div class="sk-header"><div class="sk-dot" style="background:#60a5fa"></div><div class="sk-name">DevOps &amp; Tools</div></div>
+        <div class="sk-note">// di · ci/cd · testing · infra</div>
+        <div class="tags">
+          <span class="tag highlight">Dagger-Hilt</span>
+          <span class="tag">Koin</span>
+          <span class="tag highlight">Git &amp; GitHub</span>
+          <span class="tag">GitLab CI</span>
+          <span class="tag">GitHub Actions</span>
+          <span class="tag">Fastlane</span>
+          <span class="tag">Firebase App Distribution</span>
+          <span class="tag">Google Play Console</span>
+          <span class="tag">Crashlytics</span>
+          <span class="tag">Firebase Analytics</span>
+          <span class="tag">Logcat &amp; Memory Profiler</span>
+          <span class="tag">JUnit</span>
+          <span class="tag">Espresso</span>
+          <span class="tag">Mockito</span>
+          <span class="tag">Agile / Scrum</span>
+          <span class="tag">Jira</span>
+          <span class="tag">Figma</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<div class="glass-section" id="experience" style="padding-top:0">
+  <div class="container">
+    <div class="sec-pill">02 — Journey</div>
+    <h2 class="sec-h">Work <span>Experience</span></h2>
+    <div class="exp-timeline">
+
+      <div class="exp-glass current">
+        <div class="exp-top"><div><span class="exp-role">Software Engineer — Mobile</span><span class="badge-live">Current</span></div><span class="exp-date-pill">02/2025 — Present</span></div>
+        <div class="exp-co">Link Business Solutions · Amman</div>
+        <div class="exp-desc">Partnered with cross-functional teams to translate requirements into scalable, maintainable solutions. Optimized performance through proactive testing and refactoring. Full ownership of features from concept to production including post-release improvements.</div>
+        <div class="exp-chips"><span class="chip">Kotlin</span><span class="chip">React Native</span><span class="chip">Jetpack Compose</span><span class="chip">Clean Architecture</span><span class="chip">MVI</span><span class="chip">Firebase</span><span class="chip">Ktor</span></div>
+      </div>
+
+      <div class="exp-glass">
+        <div class="exp-top"><div><span class="exp-role">Android Developer</span></div><span class="exp-date-pill">09/2023 — 02/2025</span></div>
+        <div class="exp-co">LightBeam · Amman</div>
+        <div class="exp-desc">Implemented clean, user-centric interfaces with intuitive interactions. Optimized development workflows and performed comprehensive QA testing to maintain high product quality.</div>
+        <div class="exp-chips"><span class="chip">Kotlin</span><span class="chip">MVVM</span><span class="chip">Compose</span><span class="chip">Google Maps API</span><span class="chip">Places API</span><span class="chip">QA Testing</span></div>
+      </div>
+
+      <div class="exp-glass">
+        <div class="exp-top"><div><span class="exp-role">Android Developer</span></div><span class="exp-date-pill">03/2022 — 09/2023</span></div>
+        <div class="exp-co">Wajeez.Co (Faylasof) · Amman</div>
+        <div class="exp-desc">Managed large, complex design and build projects focusing on GUI optimization. Collaborated with designers to create clean interfaces and developed efficient project workflows.</div>
+        <div class="exp-chips"><span class="chip">Kotlin</span><span class="chip">Jetpack Compose</span><span class="chip">REST APIs</span><span class="chip">Scrum</span></div>
+      </div>
+
+      <div class="exp-glass">
+        <div class="exp-top"><div><span class="exp-role">Android Developer</span></div><span class="exp-date-pill">2020 — 03/2022</span></div>
+        <div class="exp-co">KTS · Amman</div>
+        <div class="exp-desc">Led key roles from requirement gathering through architecture design and feature implementation. Conducted stakeholder interviews to ensure applications met specific requirements.</div>
+        <div class="exp-chips"><span class="chip">Java</span><span class="chip">Kotlin</span><span class="chip">Architecture Design</span></div>
+      </div>
+
+      <div class="exp-glass">
+        <div class="exp-top"><div><span class="exp-role">Freelance Android Developer</span></div><span class="exp-date-pill">10/2016 — 2020</span></div>
+        <div class="exp-co">Independent · Remote</div>
+        <div class="exp-desc">Delivered end-to-end Android solutions for startups and businesses. Proficient in MVVM, Jetpack components, Firebase services, background services, and push notifications.</div>
+        <div class="exp-chips"><span class="chip">MVVM</span><span class="chip">Firebase</span><span class="chip">Push Notifications</span><span class="chip">Background Services</span></div>
+      </div>
+
+      <div class="exp-glass">
+        <div class="exp-top"><div><span class="exp-role">Android Developer</span></div><span class="exp-date-pill">10/2015 — 10/2016</span></div>
+        <div class="exp-co">IHT · Amman</div>
+        <div class="exp-desc">Gathered requirements through interviews, developed applications from start to finish, and performed rigorous testing before delivery to end users.</div>
+        <div class="exp-chips"><span class="chip">Java</span><span class="chip">Android SDK</span></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<div class="glass-section" id="projects" style="padding-top:0">
+  <div class="container">
+    <div class="sec-pill">03 — Work</div>
+    <h2 class="sec-h">Featured <span>Projects</span></h2>
+    <div class="proj-grid">
+
+      <!-- 1: Offerat -->
+      <div class="proj-glass">
+        <div class="proj-stripe" style="background:linear-gradient(90deg,#7c3aed,#a78bfa)"></div>
+        <div class="proj-body">
+          <div class="proj-idx">PROJECT · 01</div>
+          <div class="proj-name">Offerat App</div>
+          <div class="proj-desc">A deals and offers discovery platform connecting users with the best promotions and discounts from local businesses.</div>
+          <div class="tags"><span class="tag">Kotlin</span><span class="tag">Compose</span><span class="tag">MVVM</span><span class="tag">Firebase</span><span class="tag">REST API</span></div>
+        </div>
+        <div class="proj-foot">
+          <a class="pbtn play" href="https://play.google.com/store/search?q=offerat%20app&c=apps&hl=en" target="_blank">▶ Google Play</a>
+        </div>
+      </div>
+
+      <!-- 2: Top Delivery (3 apps) -->
+      <div class="proj-glass">
+        <div class="proj-stripe" style="background:linear-gradient(90deg,#0ea5e9,#7c3aed)"></div>
+        <div class="proj-body">
+          <div class="proj-idx">PROJECT · 02</div>
+          <div class="proj-name">Top Delivery</div>
+          <div class="proj-desc">Full food delivery ecosystem — Admin dashboard, Restaurant order management, Captain driver app, and OnYourWay multi-order tracking feature.</div>
+          <div class="tags"><span class="tag">Kotlin</span><span class="tag">Compose</span><span class="tag">MVI</span><span class="tag">Firebase</span><span class="tag">Maps SDK</span><span class="tag">Ktor</span><span class="tag">Clean Arch</span></div>
+        </div>
+        <div class="proj-foot">
+          <a class="pbtn play" href="https://play.google.com/store/search?q=top+delivery+captain&c=apps&hl=en" target="_blank">▶ Captain</a>
+          <a class="pbtn play2" href="https://play.google.com/store/search?q=top%20delivery%20restaurant&c=apps&hl=en" target="_blank">▶ Restaurant</a>
+          <a class="pbtn play3" href="https://play.google.com/store/apps/details?id=com.top_delivery.onyourway&hl=en" target="_blank">▶ OnYourWay</a>
+        </div>
+      </div>
+
+      <!-- 3: Wajeez -->
+      <div class="proj-glass">
+        <div class="proj-stripe" style="background:linear-gradient(90deg,#ec4899,#f59e0b)"></div>
+        <div class="proj-body">
+          <div class="proj-idx">PROJECT · 03</div>
+          <div class="proj-name">Wajeez — Summaries &amp; Novels</div>
+          <div class="proj-desc">A content platform offering book summaries and novels in Arabic, helping readers discover knowledge efficiently with a clean, immersive reading experience.</div>
+          <div class="tags"><span class="tag">Kotlin</span><span class="tag">Jetpack Compose</span><span class="tag">Coroutines</span><span class="tag">Room DB</span><span class="tag">Material Design</span></div>
+        </div>
+        <div class="proj-foot">
+          <a class="pbtn play" href="https://play.google.com/store/search?q=wajeez&c=apps&hl=en" target="_blank">▶ Google Play</a>
+        </div>
+      </div>
+
+      <!-- 4: Planet Donuts -->
+      <div class="proj-glass">
+        <div class="proj-stripe" style="background:linear-gradient(90deg,#f59e0b,#ec4899)"></div>
+        <div class="proj-body">
+          <div class="proj-idx">PROJECT · 04</div>
+          <div class="proj-name">Planet Donuts</div>
+          <div class="proj-desc">Mobile ordering app for Planet Donuts — a popular donut chain. Features menu browsing, cart management, order tracking, and loyalty rewards.</div>
+          <div class="tags"><span class="tag">Kotlin</span><span class="tag">MVVM</span><span class="tag">Retrofit</span><span class="tag">Firebase</span><span class="tag">Hilt</span></div>
+        </div>
+        <div class="proj-foot">
+          <a class="pbtn play" href="https://play.google.com/store/search?q=planet%20donuts&c=apps&hl=en" target="_blank">▶ Google Play</a>
+        </div>
+      </div>
+
+      <!-- 5: Sallatiy Stores -->
+      <div class="proj-glass">
+        <div class="proj-stripe" style="background:linear-gradient(90deg,#34d399,#0ea5e9)"></div>
+        <div class="proj-body">
+          <div class="proj-idx">PROJECT · 05</div>
+          <div class="proj-name">Sallatiy Stores</div>
+          <div class="proj-desc">A comprehensive e-commerce platform for stores management. Enables merchants to manage inventory, process orders, and track sales performance with real-time analytics.</div>
+          <div class="tags"><span class="tag">Kotlin</span><span class="tag">Compose</span><span class="tag">Clean Architecture</span><span class="tag">Flow</span><span class="tag">REST API</span></div>
+        </div>
+        <div class="proj-foot">
+          <a class="pbtn play" href="https://play.google.com/store/apps/details?id=com.appxprism.SallatyMobile&hl=en" target="_blank">▶ Google Play</a>
+        </div>
+      </div>
+
+
+      <!-- 6: Tetris -->
+      <div class="proj-glass">
+        <div class="proj-stripe" style="background:linear-gradient(90deg,#22d3ee,#34d399)"></div>
+        <div class="proj-body">
+          <div class="proj-idx">PROJECT · 06</div>
+          <div class="proj-name">Tetris</div>
+          <div class="proj-desc">A modern take on the classic Tetris puzzle game for Android — smooth gameplay, clean UI, and addictive block-stacking mechanics built natively for mobile.</div>
+          <div class="tags"><span class="tag">Kotlin</span><span class="tag">Android SDK</span><span class="tag">Canvas API</span><span class="tag">Game Loop</span><span class="tag">Custom View</span></div>
+        </div>
+        <div class="proj-foot">
+          <a class="pbtn play" href="https://play.google.com/store/apps/details?id=com.blackapp.tetris" target="_blank">▶ Google Play</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- EDUCATION -->
+<div class="glass-section" id="education" style="padding-top:0">
+  <div class="container">
+    <div class="sec-pill">04 — Background</div>
+    <h2 class="sec-h">Education</h2>
+    <div class="edu-grid">
+      <div class="edu-glass"><div class="edu-yr">2010 — 2014</div><div class="edu-deg">Bachelor of Computer Science</div><div class="edu-sch">Al al-Bayt University</div></div>
+      <div class="edu-glass"><div class="edu-yr">During Studies</div><div class="edu-deg">Java (SE) Trainer</div><div class="edu-sch">Al Albayt University — Student Training Course</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="glass-section" id="contact" style="padding-top:0">
+  <div class="container">
+    <div class="contact-glass">
+      <div>
+        <h2 class="contact-h">Let's create<br>something amazing.</h2>
+        <p class="contact-sub">Open to new opportunities, collaborations, and exciting mobile projects.</p>
+      </div>
+      <div class="c-links">
+        <a class="c-link" href="mailto:samerasfa@gmail.com"><div class="c-icon">✉</div>samerasfa@gmail.com</a>
+        <a class="c-link" href="tel:+962789367362"><div class="c-icon">📱</div>+962 789 367 362</a>
+        <a class="c-link" href="https://www.linkedin.com/in/samer-asfa-1727b192/" target="_blank"><div class="c-icon">in</div>linkedin.com/in/samer-asfa</a>
+        <a class="c-link" href="#"><div class="c-icon">📍</div>Amman, Jordan</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer><p>© 2025 Samer Asfa · Software Engineer — Mobile · Crafted with passion</p></footer>
+</body>
+</html>
